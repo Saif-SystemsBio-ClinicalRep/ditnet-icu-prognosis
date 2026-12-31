@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "DIT-Net: Characterizing the Invariance-Accuracy Trade-Off in Cross-Hospital ICU Prognosis via Disentangled Temporal Representation Learning"
+type: software
+authors:
+  - family-names: Mohd
+    given-names: Saif
+    affiliation: "Department of Critical Care Medicine, Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGIMS), Lucknow 226014, Uttar Pradesh, India"
+  - family-names: Kumar
+    given-names: Shakti
+repository-code: "https://github.com/Saif-SystemsBio-ClinicalRep/ditnet-icu-prognosis"
+url: "https://github.com/Saif-SystemsBio-ClinicalRep/ditnet-icu-prognosis"
+license: MIT
+version: "7.0.0"
+date-released: "2026-12-31"
+keywords:
+  - irregular clinical time series
+  - disentangled representation learning
+  - domain generalization
+  - sepsis prognosis
+  - ICU mortality
+  - conformal prediction
+  - Hilbert-Schmidt Independence Criterion
+  - reproducibility
+  - PhysioNet
+abstract: >-
+  Code-only reproducible PyTorch and scikit-learn benchmark suite implementing
+  DIT-Net (Disentangled Invariant Temporal Network), summary-matched neural
+  comparators (GRU-D + u_phys, TimeTransformer + u_phys), cadence-free tabular
+  controls (XGBoost/LightGBM Phys-Only), frozen-representation cadence probes,
+  laboratory dropout stress tests, pure cadence mask interventions, likelihood-ratio
+  weighted split conformal calibration (LR-CP), and homeostasis-anchored organ
+  perturbation attribution (HA-Attr). Contains source code and documentation only;
+  no patient data, results, tables, figures, or manuscripts are included.

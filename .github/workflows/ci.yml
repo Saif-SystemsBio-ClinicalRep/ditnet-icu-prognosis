@@ -1,0 +1,64 @@
+name: Reproducibility & Zero-Data Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight dependencies for syntax and smoke checks
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scikit-learn torch --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy scikit-learn
+
+      - name: Compile-check all Python scripts
+        run: python -m py_compile src_aiim/*.py scripts/*.py
+
+      - name: Shell syntax check
+        run: |
+          bash -n run_all.sh
+          bash -n scripts/download_physionet_data.sh
+
+      - name: Verify zero patient data, IDs, caches, secrets, or local paths
+        run: python scripts/verify_no_patient_data.py
+
+      - name: Forward-pass architectural smoke test (random Gaussian dummy tensors only)
+        run: |
+          python -c "
+          import sys, torch
+          sys.path.insert(0, 'src_aiim')
+          from models import DITNet, GRUD, TCNModel, TimeTransformer, normalized_hsic_loss, conditional_mmd_loss
+          B, T, C = 8, 48, 24
+          x = torch.randn(B, T, C)
+          m = (torch.rand(B, T, C) > 0.7).float()
+          d = torch.ones(B, T, C)
+          s = torch.randn(B, 2)
+          y = torch.tensor([0, 1, 0, 1, 0, 1, 0, 1], dtype=torch.long)
+          e = torch.tensor([0, 0, 1, 1, 0, 0, 1, 1], dtype=torch.long)
+          for cls_name, mod in [
+              ('DITNet', DITNet(c_dim=C, static_dim=2, n_envs=2)),
+              ('GRUD', GRUD(c_dim=C, static_dim=2, n_envs=2, use_phys_summ=True)),
+              ('TCN', TCNModel(c_dim=C, static_dim=2)),
+              ('TimeTransformer', TimeTransformer(c_dim=C, static_dim=2, use_phys_summ=True)),
+          ]:
+              out = mod(x, m, d, s) if cls_name in ('DITNet', 'TCN') else mod(x, m, d, s, phys_summ=torch.randn(B, 6 * C))
+              assert out['logits'].shape == (B,), f'{cls_name} bad shape'
+          dit = DITNet(c_dim=C, static_dim=2, n_envs=2)
+          o = dit(x, m, d, s)
+          _ = normalized_hsic_loss(o['z_phys'], o['z_obs'])
+          _ = conditional_mmd_loss(o['z_phys'], y, e)
+          print('Smoke test passed cleanly (all architectures + losses).')
+          "

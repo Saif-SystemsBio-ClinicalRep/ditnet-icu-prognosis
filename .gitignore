@@ -1,0 +1,77 @@
+# ── STRICT CODE-ONLY & ZERO-DATA SAFEGUARDS ───────────────────────────────────
+# Raw and processed clinical datasets (MUST NEVER be committed)
+data/raw/
+data/aiim_processed/
+data/*
+!data/README.md
+
+# Generated results, tables, figures, caches, and logs (code-only repository)
+results_aiim/
+results/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.tif
+*.tiff
+*.eps
+*.log
+*.tmp
+
+# Manuscripts, papers, and binary documents
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+
+# Clinical & model binary artifacts
+*.psv
+*.edf
+*.mat
+*.parquet
+*.feather
+*.hdf5
+*.h5
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gz
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Secrets, credentials, and environment files
+.env
+.env.*
+*.pem
+*.key
+*.crt
+credentials.json
+kaggle.json
+physionet*cookie*
+.netrc
+.aws/
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
